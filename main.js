@@ -129,24 +129,62 @@ langToggle.addEventListener("click", () => {
 
 // أزرار اللوكيشن و الواتساب
 const locationBtn = document.getElementById("locationBtn");
-const whatsappBtn = document.getElementById("whatsappBtn");
 
+
+// locationBtn.addEventListener("click", () => {
+//   window.open("https://maps.google.com?q=Home+R", "_blank");
+// });
 locationBtn.addEventListener("click", () => {
-  window.open("https://maps.google.com?q=Home+M", "_blank");
+  window.open(
+    "https://www.google.com/maps/place/30%C2%B008'39.2%22N+31%C2%B023'36.7%22E/@30.144212,31.390958,17z/data=!3m1!4b1!4m4!3m3!8m2!3d30.144212!4d31.3935329?hl=en&entry=ttu",
+    "_blank"
+  );
 });
 
-whatsappBtn.addEventListener("click", () => {
-  const name = document.getElementById("name").value || "";
-  const guests = document.getElementById("guests").value || "1";
-  const message = document.getElementById("message").value || "";
 
-  const baseTextEn = `Hello, I am confirming for Mohamed & Rawan event.%0AName: ${name}%0AGuests: ${guests}%0AMessage: ${message}`;
-  const baseTextAr = `مرحبًا، أؤكد حضوري لحفلة محمد و روان.%0Aالاسم: ${name}%0Aعدد الحضور: ${guests}%0Aرسالة: ${message}`;
 
-  const text = currentLang === "en" ? baseTextEn : baseTextAr;
-  // غيّر الرقم لرقمك
-  window.open("https://wa.me/201000000000?text=" + text, "_blank");
+
+// whatsappBtn.addEventListener("click", () => {
+//   const name = document.getElementById("name").value || "";
+//   const guests = document.getElementById("guests").value || "1";
+//   const message = document.getElementById("message").value || "";
+
+//   const baseTextEn = `Hello, I am confirming for Mohamed & Rawan event.%0AName: ${name}%0AGuests: ${guests}%0AMessage: ${message}`;
+//   const baseTextAr = `مرحبًا، أؤكد حضوري لحفلة محمد و روان.%0Aالاسم: ${name}%0Aعدد الحضور: ${guests}%0Aرسالة: ${message}`;
+
+//   const text = currentLang === "en" ? baseTextEn : baseTextAr;
+//   // غيّر الرقم لرقمك
+//   window.open("https://wa.me/201102671571?text=" + text, "_blank");
+// });
+
+const whatsappBtn = document.getElementById("whatsappBtn");
+window.addEventListener("DOMContentLoaded", () => {
+  const whatsappBtn = document.getElementById("whatsappBtn");
+  if (!whatsappBtn) return;
+
+  whatsappBtn.onclick = function () {
+    const name = document.getElementById("name")?.value || "";
+    const guests = document.getElementById("guests")?.value || "1";
+    const extraMsg = document.getElementById("message")?.value || "";
+
+    // رسالة بسيطة
+    const text = `مرحبًا، أؤكد حضوري لحفلة محمد و روان.
+الاسم: ${name}
+عدد الحضور: ${guests}
+رسالة: ${extraMsg}`;
+
+    const encodedText = encodeURIComponent(text);
+    const phone = "201102671571";
+
+    const url = `https://wa.me/${phone}?text=${encodedText}`;
+    console.log("redirect to:", url);
+
+    // بدل window.open نستخدم redirect عادي
+    window.location.href = url;
+  };
 });
+
+
 
 // عداد تنازلي لتاريخ 25/12/2025 الساعة 19:00
 const targetDate = new Date("2025-12-25T19:00:00");
